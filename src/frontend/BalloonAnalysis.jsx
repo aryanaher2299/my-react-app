@@ -7,6 +7,8 @@ export default function BalloonAnalysis() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+
   const handleAnalyze = async () => {
     if (!balloonId) return;
     
@@ -15,7 +17,7 @@ export default function BalloonAnalysis() {
     setResult(null);
     
     try {
-      const res = await fetch('http://localhost:3001/api/analyze-balloon', {
+      const res = await fetch(`${API_URL}/api/analyze-balloon`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ balloonId: parseInt(balloonId) })

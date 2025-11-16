@@ -6,6 +6,9 @@ export default function BalloonMarker(){
     const [balloonLoc, setBalloonLoc] = useState([]);
     const [currentBalloon, setCurrentBalloon] = useState(1);
 
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+
     useEffect(()=>{
         fetchBalloonLocations(currentBalloon);
     }, [currentBalloon])
@@ -20,7 +23,7 @@ export default function BalloonMarker(){
     }
 
     const fetchBalloonLocations = async (hour)=>{
-        let url = (hour<10)?`http://localhost:3001/api/balloons/0${hour}`:
+        let url = (hour<10)?`${API_URL}/api/balloons/0${hour}`:
         `http://localhost:3001/api/balloons/${hour}`;
         const res = await fetch(url);
         const data = await res.json();

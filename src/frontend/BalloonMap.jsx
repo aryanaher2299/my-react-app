@@ -9,6 +9,8 @@ const balloonIcon = new Icon({
   iconAnchor: [12, 41],
 });
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+
 export default function BalloonMap({ balloons }) {
   const [weatherCache, setWeatherCache] = useState({});
   const [loadingWeather, setLoadingWeather] = useState({});
@@ -20,7 +22,7 @@ export default function BalloonMap({ balloons }) {
     
     try {
       const res = await fetch(
-        `http://localhost:3001/api/weather?lat=${lat}&lon=${lon}`
+        `${API_URL}/api/weather?lat=${lat}&lon=${lon}`
       );
       const weather = await res.json();
       setWeatherCache(prev => ({ ...prev, [balloonId]: weather }));
