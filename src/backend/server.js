@@ -1,12 +1,14 @@
 import express from "express";
 import cors from "cors";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import dotenv from "dotenv";
+dotenv.config();
 
 const app = express();
 const port = 3001;
 
-const OPENWEATHER_API_KEY = "7286b6257a9b14cc2fbf315b3beac3ed";
-const genAI = new GoogleGenerativeAI("AIzaSyAgUyXGvcYz85F4JuKZIT2SuhKvKw_BKLs");
+const OPENWEATHER_API_KEY = process.env.OPENWEATHER_API_KEY;
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 app.use(cors());
 app.use(express.json());
@@ -32,9 +34,8 @@ app.get("/api/balloons/:hour", async (req, res) => {
 app.get("/api/weather", async (req, res) => {
   try {
     const { lat, lon } = req.query;
-    const apiKey = OPENWEATHER_API_KEY;
 
-    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${OPENWEATHER_API_KEY}&units=metric`;
 
     const response = await fetch(url);
     const data = await response.json();
